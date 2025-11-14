@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+
+const title = "Contact - Rendez-vous salon Nice";
+const description = "Prenez rendez-vous au salon Éclat Végétal à Nice. Coiffure moderne, colorations naturelles. Horaires, adresse Avenue Jean Médecin, téléphone et contact.";
+const keywords = ["salon coiffure Nice", "rendez-vous coiffeur Nice", "colorations naturelles", "coiffure moderne Nice", "Avenue Jean M\u00e9decin", "contact salon", "\u00c9clat V\u00e9g\u00e9tal"];
+const siteName = "Éclat Végétal";
+const navItems = [{"label": "Accueil - Salon de coiffure moderne à Nice", "slug": "accueil"}, {"label": "Nos Services - Coupes et colorations végétales", "slug": "services"}, {"label": "Contact - Rendez-vous salon Nice", "slug": "contact"}];
+const currentPath = Astro.url.pathname;
+---
+
+<BaseLayout {title} {description} {keywords}>
+  <Navigation {siteName} {navItems} {currentPath} />
+
+  <Hero
+    title="Prenez rendez-vous chez Éclat Végétal"
+    subtitle="Votre salon de coiffure moderne à Nice vous accueille pour sublimer votre beauté naturelle"
+  />
+
+  <!-- Content sections -->
+  <div class="content-wrapper">
+    <section class="content-section">
+      <h2>Réservez votre rendez-vous coiffure</h2>
+      <p>Chez Éclat Végétal, nous vous accueillons dans notre salon de coiffure moderne situé au cœur de Nice. Spécialisés dans les colorations naturelles et les coupes tendance, nos coiffeurs experts vous conseillent pour révéler votre style unique. Prenez rendez-vous dès maintenant par téléphone, en ligne ou directement en salon.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Nos coordonnées</h2>
+      <p>📍 **Adresse :** 12 Avenue Jean Médecin, 06000 Nice&lt;br&gt;📞 **Téléphone :** 04 93 XX XX XX&lt;br&gt;📧 **Email :** contact@eclat-vegetal-nice.fr&lt;br&gt;&lt;br&gt;**Horaires d&#39;ouverture :**&lt;br&gt;• Lundi : Fermé&lt;br&gt;• Mardi à Vendredi : 9h00 - 19h00&lt;br&gt;• Samedi : 9h00 - 18h00&lt;br&gt;• Dimanche : Sur rendez-vous uniquement</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Accès et parking</h2>
+      <p>Notre salon de coiffure Éclat Végétal est idéalement situé sur l&#39;Avenue Jean Médecin, à proximité des transports en commun. **Tramway :** Arrêt Jean Médecin (lignes T1 et T2) à 2 minutes à pied. **Bus :** Plusieurs lignes desservent l&#39;avenue. **Parking :** Parking Jean Médecin à 50 mètres, places de stationnement payantes dans les rues adjacentes.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Formulaire de contact</h2>
+      <p>Vous avez une question sur nos prestations de coiffure ou souhaitez des informations sur nos colorations végétales ? Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais. Pour une prise de rendez-vous immédiate, privilégiez l&#39;appel téléphonique.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Pourquoi choisir Éclat Végétal ?</h2>
+      <p>✨ **Expertise reconnue** : Plus de 10 ans d&#39;expérience en coiffure moderne&lt;br&gt;🌿 **Colorations naturelles** : Produits respectueux de vos cheveux et de l&#39;environnement&lt;br&gt;💎 **Conseils personnalisés** : Diagnostic capillaire et recommandations sur-mesure&lt;br&gt;🏆 **Satisfaction client** : 98% de clients satisfaits recommandent notre salon&lt;br&gt;📍 **Emplacement central** : Au cœur de Nice, facilement accessible</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    background: white;
+  }
+
+  .content-section {
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .content-section:not(:last-child) {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .content-section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary, #2563eb);
+    position: relative;
+    padding-bottom: 0.75rem;
+  }
+
+  .content-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary, #2563eb), var(--color-accent, #3b82f6));
+    border-radius: 2px;
+  }
+
+  .content-section p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-text, #374151);
+    margin-bottom: 1.25rem;
+    max-width: 80ch;
+  }
+
+  .content-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .content-wrapper {
+      padding: 2rem 1rem;
+    }
+
+    .content-section {
+      padding: 2rem 0;
+    }
+
+    .content-section h2 {
+      margin-bottom: 1rem;
+    }
+  }
+</style>

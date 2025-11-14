@@ -1,0 +1,45 @@
+{
+  "site_name": "Éclat Végétal",
+  "site_tagline": "Coiffure moderne et colorations naturelles à Nice",
+  "pages": [
+    {
+      "title": "Accueil - Salon de coiffure moderne à Nice",
+      "slug": "accueil",
+      "description": "Découvrez Éclat Végétal, votre salon de coiffure moderne à Nice spécialisé dans les coupes tendance et les colorations végétales naturelles.",
+      "content_type": "home"
+    },
+    {
+      "title": "Nos Services - Coupes et colorations végétales",
+      "slug": "services",
+      "description": "Explorez notre gamme complète de services : coupes tendance, colorations végétales, soins capillaires naturels et conseils personnalisés.",
+      "content_type": "services"
+    },
+    {
+      "title": "Contact - Rendez-vous salon Nice",
+      "slug": "contact",
+      "description": "Prenez rendez-vous dans notre salon de coiffure à Nice. Horaires, adresse, téléphone et formulaire de contact en ligne.",
+      "content_type": "contact"
+    }
+  ],
+  "color_scheme": {
+    "primary": "#2D5A27",
+    "secondary": "#8FBC8F",
+    "accent": "#DAA520",
+    "background": "#F8F9FA",
+    "text": "#2C2C2C"
+  },
+  "navigation": [
+    {
+      "label": "Accueil",
+      "slug": "accueil"
+    },
+    {
+      "label": "Nos Services",
+      "slug": "services"
+    },
+    {
+      "label": "Contact",
+      "slug": "contact"
+    }
+  ]
+}

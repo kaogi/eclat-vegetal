@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+
+const title = "Accueil - Salon de coiffure moderne à Nice";
+const description = "Salon de coiffure moderne Éclat Végétal à Nice. Coupes tendance, colorations végétales naturelles. Coiffeurs experts en Alpes-Maritimes. Prenez RDV !";
+const keywords = ["salon coiffure Nice", "coiffeur Nice", "coloration v\u00e9g\u00e9tale", "coupes tendance", "coiffure moderne", "Alpes-Maritimes", "coiffeur naturel", "salon bio Nice"];
+const siteName = "Éclat Végétal";
+const navItems = [{"label": "Accueil - Salon de coiffure moderne à Nice", "slug": "accueil"}, {"label": "Nos Services - Coupes et colorations végétales", "slug": "services"}, {"label": "Contact - Rendez-vous salon Nice", "slug": "contact"}];
+const currentPath = Astro.url.pathname;
+---
+
+<BaseLayout {title} {description} {keywords}>
+  <Navigation {siteName} {navItems} {currentPath} />
+
+  <Hero
+    title="Éclat Végétal - Votre salon de coiffure moderne à Nice"
+    subtitle="Révélez votre beauté naturelle avec nos coupes tendance et colorations végétales respectueuses de vos cheveux"
+  />
+
+  <!-- Content sections -->
+  <div class="content-wrapper">
+    <section class="content-section">
+      <h2>L&#39;expertise coiffure au cœur de Nice</h2>
+      <p>Situé au cœur de Nice, Éclat Végétal vous accueille dans un univers moderne et chaleureux dédié à la beauté de vos cheveux. Notre équipe de coiffeurs professionnels maîtrise les dernières tendances capillaires pour vous offrir des coupes personnalisées qui subliment votre style unique. Que vous recherchiez une transformation radicale ou un simple rafraîchissement, nous mettons notre savoir-faire à votre service.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Colorations végétales : la révolution naturelle</h2>
+      <p>Pionniers de la coloration végétale à Nice, nous proposons une alternative saine et respectueuse pour vos cheveux. Nos colorations naturelles à base de plantes préservent la santé de votre cuir chevelu tout en offrant des nuances éclatantes et durables. Henné, indigo, garance... découvrez la richesse des pigments naturels pour une couleur qui prend soin de vous.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Des coupes tendance pour tous les styles</h2>
+      <p>Notre salon de coiffure moderne vous propose un large éventail de prestations : coupes femmes, hommes et enfants, coiffage pour événements spéciaux, soins capillaires personnalisés. Nos coiffeurs formés aux dernières techniques vous conseillent la coupe idéale selon votre morphologie, votre type de cheveux et votre mode de vie.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Un salon éco-responsable dans les Alpes-Maritimes</h2>
+      <p>Chez Éclat Végétal, nous nous engageons pour une coiffure plus respectueuse de l&#39;environnement. Produits biologiques, colorations végétales, gestion responsable des déchets... notre approche éco-responsable s&#39;inscrit dans une démarche durable pour préserver la beauté de notre région niçoise et de vos cheveux.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Prenez rendez-vous dans votre salon niçois</h2>
+      <p>Envie de changer de tête ou d&#39;entretenir votre coupe ? Notre équipe vous accueille du mardi au samedi dans notre salon moderne de Nice. Contactez-nous dès maintenant pour réserver votre créneau et découvrir l&#39;expertise Éclat Végétal. Consultations personnalisées et devis gratuits pour toutes vos envies capillaires.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    background: white;
+  }
+
+  .content-section {
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .content-section:not(:last-child) {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .content-section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary, #2563eb);
+    position: relative;
+    padding-bottom: 0.75rem;
+  }
+
+  .content-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary, #2563eb), var(--color-accent, #3b82f6));
+    border-radius: 2px;
+  }
+
+  .content-section p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-text, #374151);
+    margin-bottom: 1.25rem;
+    max-width: 80ch;
+  }
+
+  .content-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .content-wrapper {
+      padding: 2rem 1rem;
+    }
+
+    .content-section {
+      padding: 2rem 0;
+    }
+
+    .content-section h2 {
+      margin-bottom: 1rem;
+    }
+  }
+</style>

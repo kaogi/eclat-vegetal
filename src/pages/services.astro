@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+
+const title = "Nos Services - Coupes et colorations végétales";
+const description = "Découvrez nos services de coiffure naturelle à Nice : coupes tendance, colorations végétales, soins bio. Éclat Végétal, votre salon éco-responsable.";
+const keywords = ["coiffeur Nice", "coloration v\u00e9g\u00e9tale", "coupe tendance", "soins naturels cheveux", "henn\u00e9 Nice", "salon bio", "coiffure \u00e9cologique"];
+const siteName = "Éclat Végétal";
+const navItems = [{"label": "Accueil - Salon de coiffure moderne à Nice", "slug": "accueil"}, {"label": "Nos Services - Coupes et colorations végétales", "slug": "services"}, {"label": "Contact - Rendez-vous salon Nice", "slug": "contact"}];
+const currentPath = Astro.url.pathname;
+---
+
+<BaseLayout {title} {description} {keywords}>
+  <Navigation {siteName} {navItems} {currentPath} />
+
+  <Hero
+    title="Services de coiffure naturelle à Nice"
+    subtitle="Découvrez notre expertise en coupes modernes et colorations végétales pour sublimer vos cheveux dans le respect de leur nature"
+  />
+
+  <!-- Content sections -->
+  <div class="content-wrapper">
+    <section class="content-section">
+      <h2>Coupes tendance et personnalisées</h2>
+      <p>Nos coiffeurs experts vous proposent des coupes modernes adaptées à votre morphologie et votre style de vie. Que vous recherchiez un look classique ou avant-gardiste, nous créons la coupe parfaite qui met en valeur votre personnalité. Consultation gratuite incluse pour définir ensemble le style qui vous correspond.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Colorations végétales 100% naturelles</h2>
+      <p>Spécialistes des colorations végétales, nous utilisons exclusivement des produits naturels sans ammoniaque ni substances chimiques agressives. Henné, indigo, garance... nos colorations respectent la fibre capillaire tout en offrant des couleurs éclatantes et durables. Idéal pour les cheveux sensibles et les femmes enceintes.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Soins capillaires bio et naturels</h2>
+      <p>Redonnez vitalité et brillance à vos cheveux grâce à notre gamme de soins naturels. Masques nourrissants, traitements réparateurs à base d&#39;huiles végétales, soins anti-chute... Chaque soin est sélectionné pour sa composition naturelle et son efficacité prouvée sur tous types de cheveux.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Conseils et diagnostic capillaire personnalisé</h2>
+      <p>Bénéficiez de l&#39;expertise de nos coiffeurs pour un diagnostic complet de vos cheveux. Nous analysons votre type de cheveu, votre cuir chevelu et vos habitudes pour vous proposer une routine capillaire sur-mesure. Conseils d&#39;entretien et recommandations de produits naturels inclus.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Forfaits et prestations spéciales</h2>
+      <p>Profitez de nos forfaits avantageux combinant coupe, coloration végétale et soins. Prestations spéciales pour événements, mariages et occasions particulières. Nous proposons également des ateliers DIY pour apprendre à réaliser vos colorations végétales à domicile en toute sécurité.</p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    background: white;
+  }
+
+  .content-section {
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .content-section:not(:last-child) {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .content-section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary, #2563eb);
+    position: relative;
+    padding-bottom: 0.75rem;
+  }
+
+  .content-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary, #2563eb), var(--color-accent, #3b82f6));
+    border-radius: 2px;
+  }
+
+  .content-section p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-text, #374151);
+    margin-bottom: 1.25rem;
+    max-width: 80ch;
+  }
+
+  .content-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .content-wrapper {
+      padding: 2rem 1rem;
+    }
+
+    .content-section {
+      padding: 2rem 0;
+    }
+
+    .content-section h2 {
+      margin-bottom: 1rem;
+    }
+  }
+</style>
